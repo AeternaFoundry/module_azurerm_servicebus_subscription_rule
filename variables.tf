@@ -18,6 +18,11 @@ Optional:
         - reply_to_session_id (optional)
         - session_id (optional)
         - to (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -36,6 +41,12 @@ EOT
       reply_to_session_id = optional(string)
       session_id          = optional(string)
       to                  = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
 }
